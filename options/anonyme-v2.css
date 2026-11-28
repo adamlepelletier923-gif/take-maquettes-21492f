@@ -1,0 +1,147 @@
+/* 28/11 : ten new ways to cast an anonymous vote. Loaded after take.css. No script. */
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em}
+.v2 .row{--rg:10px}.v2 .choices{--rg:16px}
+.v2 .btns{position:relative}
+.fg{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px;border-radius:50%;background:var(--t1);opacity:0;pointer-events:none;z-index:9}
+.ly{position:absolute;inset:-1.5px;border-radius:22px;border:1.5px solid;display:flex;align-items:center;justify-content:center;gap:6px;opacity:0}
+.ly.ink{background:var(--t1);border-color:var(--t1);color:var(--bg)}
+.ly.ink.on{opacity:1}
+.ly.sgn{background:var(--yes);border-color:var(--yes);color:var(--bg)}
+.ly.arm{background:var(--bg);border-color:var(--t1);color:var(--t1)}
+.btn.mono{border-color:var(--t1);color:var(--t1);display:flex;align-items:center;justify-content:center;gap:6px}
+.res{display:flex;flex-direction:column;gap:8px;height:0;opacity:0;overflow:hidden;margin-bottom:calc(var(--rg)*-1);animation:res40 10s infinite}
+.res .split,.res .rail{margin:0;flex:none}
+.uw{height:0;opacity:0;overflow:hidden;margin-top:calc(var(--rg)*-1)}
+.v2 .ly.ink{animation:ink40 10s infinite}
+.v2 .ly.ink.on{animation:none;opacity:1}
+.v2 .t40{animation:t40 10s infinite}
+.v2 .gv .g0{animation:goff40 10s infinite}.v2 .gv .g1{animation:ink40 10s infinite}
+.v2 .ghost.sw.gv{animation:sw40 10s infinite}
+@keyframes ink40{0%,40%{opacity:0}40.1%,92%{opacity:1}96%,100%{opacity:0}}
+@keyframes goff40{0%,40%{opacity:1}40.1%,92%{opacity:0}96%,100%{opacity:1}}
+@keyframes sw40{0%,40%{background:transparent}40.1%,92%{background:var(--muted)}96%,100%{background:transparent}}
+@keyframes t40{0%,40%{opacity:0;transform:translateY(-8px)}42%,80%{opacity:1;transform:none}80.1%,100%{opacity:0}}
+.pill{position:relative;display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 12px;border-radius:14px;background:var(--t1);color:var(--bg);font-weight:600;font-size:13px;line-height:18px;white-space:nowrap}
+.pill.ol{background:transparent;color:var(--t1);box-shadow:inset 0 0 0 1.5px var(--t1)}
+.tx{font-weight:600;font-size:13px;line-height:18px;color:var(--t2);white-space:nowrap}
+
+/* v01 hold: the ink fills the button while the finger stays down */
+.i01 .v2r .ly.ink{opacity:1;clip-path:inset(0 100% 0 0 round 22px);animation:k01 10s infinite}
+@keyframes k01{0%,14%{clip-path:inset(0 100% 0 0 round 22px);opacity:1;animation-timing-function:linear}38%,92%{clip-path:inset(0 0 0 0 round 22px);opacity:1}96%,100%{clip-path:inset(0 0 0 0 round 22px);opacity:0}}
+.i01 .v2r .byes>.fg{animation:p12_40 10s infinite}
+
+/* v02 split: word part signs, ghost part hides */
+.sp2{display:flex;align-items:stretch;padding:0}
+.sp2 .lb{flex:1;padding:8px 0}
+.gseg{position:relative;flex:none;width:46px;display:flex;align-items:center;justify-content:center;color:var(--t1)}
+.bno .gseg{border-right:1.5px solid var(--no)}.byes .gseg{border-left:1.5px solid var(--yes)}
+.byes.picked .gseg{color:var(--bg);border-left-color:var(--bg)}
+.i02 .v2r .gseg .fg{animation:p32_40 10s infinite}
+
+/* v03 drag: the ghost between the buttons is dropped on the answer */
+.slot,.mid{position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px;border-radius:50%;z-index:3}
+.slot{background:var(--bg);border:1.5px dashed var(--t3)}
+.mid{background:var(--bg);border:1.5px solid var(--t1);color:var(--t1);display:flex;align-items:center;justify-content:center;z-index:4}
+.i03 .v2r .mid{animation:k03 10s infinite}
+.i03 .v2r .mid .fg{animation:p13_40 10s infinite}
+.i03 .v2r .ly.arm{animation:o30_40 10s infinite}
+@keyframes k03{0%,16%{left:50%;opacity:1;animation-timing-function:cubic-bezier(.3,0,.2,1)}36%,40%{left:63%;opacity:1}40.1%,92%{left:63%;opacity:0}96%,100%{left:50%;opacity:0}}
+
+/* v04 hidden row: the ink twin of the buttons slides in */
+.car{position:relative;overflow:hidden;margin:-6px -16px;padding:6px 16px}
+.track{display:flex;gap:32px;width:calc(200% + 32px);animation:k04 10s infinite}
+.track>.btns{flex:none;width:calc(50% - 16px)}
+@keyframes k04{0%,13%{transform:none;animation-timing-function:cubic-bezier(.3,0,.2,1)}25%,41%{transform:translateX(calc(-50% - 16px));animation-timing-function:cubic-bezier(.3,0,.2,1)}47%,100%{transform:none}}
+.f4a{left:72%;animation:k04a 10s infinite}.f4b{left:73%;animation:p34_40 10s infinite}
+@keyframes k04a{0%,10%{opacity:0;left:72%}12%,13%{opacity:.3;left:72%;animation-timing-function:cubic-bezier(.3,0,.2,1)}25%{opacity:.3;left:28%}28%,100%{opacity:0;left:28%}}
+.i04 .ly.ink.tw{animation:o38_41 10s infinite}
+
+/* v05 booth: a sheet where every vote is anonymous */
+.s5.scrim{opacity:0;animation:k05c 10s infinite}
+.s5.sheet{transform:translateY(105%);animation:k05 10s infinite;padding-bottom:42px}
+.bt{display:flex;align-items:center;gap:8px;font-weight:700;font-size:17px;line-height:21px;margin:12px 0 14px}
+.s5 .fq{margin-bottom:16px}
+.bcap{margin-top:14px;text-align:center;font-weight:500;font-size:13px;line-height:18px;color:var(--t2)}
+@keyframes k05{0%,14%{transform:translateY(105%);animation-timing-function:cubic-bezier(.2,.8,.2,1)}19%,40%{transform:none;animation-timing-function:cubic-bezier(.4,0,1,1)}45%,100%{transform:translateY(105%)}}
+@keyframes k05c{0%,14%{opacity:0}19%,40%{opacity:1}45%,100%{opacity:0}}
+.i05 .gv .tap{animation:p11_14 10s infinite}
+.i05 .s5 .fg{animation:p34_40 10s infinite}
+.i05 .s5 .ly.ink{animation:o38_45 10s infinite}
+
+/* v06 voting as: the line under the buttons names the voter */
+.vas{position:relative;display:grid;justify-items:center;height:18px}
+.vas>span{grid-area:1/1;display:inline-flex;align-items:center;gap:5px;font-weight:500;font-size:13px;line-height:18px;color:var(--t2);white-space:nowrap}
+.vas .ano,.vas .done{color:var(--t1);font-weight:600;opacity:0}
+.i06 .v2r .pub{animation:k06p 10s infinite}.i06 .v2r .ano{animation:o16_40 10s infinite}.i06 .v2r .done{animation:ink40 10s infinite}
+.i06 .v2r .ly.arm{animation:o16_40 10s infinite}
+.i06 .v2r .vas>.fg{animation:p12_16 10s infinite}.i06 .v2r .f2{animation:p34_40 10s infinite}
+@keyframes k06p{0%,16%{opacity:1}16.1%,96%{opacity:0}96.1%,100%{opacity:1}}
+
+/* v07 receipt: four seconds during which nothing is sent */
+.rcp{position:relative;height:40px;border-radius:20px;background:var(--muted);overflow:hidden}
+.ph.dark .rcp{background:var(--raised)}
+.rcp>span,.sgl>span{position:absolute;inset:0;display:flex;align-items:center;gap:8px;padding:0 6px 0 12px;font-size:13.5px;line-height:18px}
+.rcp b,.sgl b{font-weight:600;white-space:nowrap}
+.rcp .rb .tx{padding-right:8px}
+.rt{position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--t1);animation:k07t 10s infinite}
+.i07 .res{animation-name:res14}
+.i07 .rcpw{animation:rcp14 10s infinite}
+.i07 .ra{animation:o14_40 10s infinite;opacity:0}.i07 .rb{animation:o40_70 10s infinite;opacity:0}
+.i07 .v2r .ly.sgn{animation:o14_40 10s infinite}
+.i07 .v2r .byes>.fg{animation:p10_14 10s infinite}.i07 .pill .fg{animation:p35_40 10s infinite}
+@keyframes k07t{0%,14%{width:0}14.1%{width:100%;animation-timing-function:linear}40%{width:35%}40.1%,100%{width:0}}
+
+/* v08 shift key: anonymous only while the ghost is held */
+.i08 .gv .tap{animation:p12_46 10s infinite}
+.i08 .gv .g0{animation-name:goff12}.i08 .gv .g1{animation-name:on12}.i08 .ghost.sw.gv{animation-name:sw12}
+.i08 .v2r .ly.arm{animation:o13_40 10s infinite}.i08 .v2r .f2{animation:p35_40 10s infinite}
+@keyframes on12{0%,12%{opacity:0}12.1%,92%{opacity:1}96%,100%{opacity:0}}
+@keyframes goff12{0%,12%{opacity:1}12.1%,92%{opacity:0}96%,100%{opacity:1}}
+@keyframes sw12{0%,12%{background:transparent}12.1%,92%{background:var(--muted)}96%,100%{background:transparent}}
+
+/* v09 menu: two written lines under the finger */
+.cmenu{position:absolute;right:-1.5px;bottom:calc(100% + 10px);width:238px;border-radius:14px;background:var(--raised);border:1px solid var(--border);box-shadow:0 10px 30px rgba(0,0,0,.22);
+ color:var(--t1);text-align:left;font-weight:500;font-size:15px;line-height:20px;overflow:hidden;z-index:8;opacity:0;transform-origin:100% 100%;animation:k09 10s infinite}
+.mr{position:relative;display:flex;align-items:center;justify-content:space-between;height:44px;padding:0 12px 0 14px}
+.mr.an{font-weight:600;border-top:1px solid var(--border)}
+.mr.an::before{content:"";position:absolute;inset:0;background:var(--amuted);opacity:0;animation:o33_40 10s infinite}
+@keyframes k09{0%,22%{opacity:0;transform:scale(.85);animation-timing-function:cubic-bezier(.2,.8,.2,1)}24%,40%{opacity:1;transform:none}42%,100%{opacity:0;transform:scale(.85)}}
+.i09 .v2r .byes>.fg{animation:k09f 10s infinite}
+@keyframes k09f{0%,8%{opacity:0;top:50%}10%,27%{opacity:.3;top:50%;animation-timing-function:cubic-bezier(.3,0,.2,1)}33%,40%{opacity:.3;top:-32px}43%,100%{opacity:0;top:-32px}}
+
+/* v10 sign after: every vote leaves unnamed, signing is the explicit act */
+.sgl{position:relative;height:32px}
+.sgl>span{padding:0}
+.sgl .sb{opacity:0}
+.i10 .res{animation-name:res14}
+.i10 .sgw{animation:sg14 10s infinite}
+.i10 .v2r .sa{animation:o14_58 10s infinite;opacity:0}.i10 .v2r .sb{animation:o58_92 10s infinite}
+.i10 .v2r .ly.ink{animation:o14_58 10s infinite}.i10 .v2r .ly.sgn{animation:o58_92 10s infinite}
+.i10 .v2r .byes>.fg{animation:p10_14 10s infinite}.i10 .v2r .pill .fg{animation:p53_58 10s infinite}
+
+.frz,.frz *,.frz *::before{animation-play-state:paused!important;animation-delay:var(--at)!important}
+@media (prefers-reduced-motion:reduce){.v2 *{animation-duration:.01s!important;animation-iteration-count:1!important}}
+@keyframes p12_40{0%,10%{opacity:0;transform:scale(.5)}12%,40%{opacity:.3;transform:scale(1)}43%,100%{opacity:0;transform:scale(1.25)}}
+@keyframes p32_40{0%,30%{opacity:0;transform:scale(.5)}32%,40%{opacity:.3;transform:scale(1)}43%,100%{opacity:0;transform:scale(1.25)}}
+@keyframes p13_40{0%,11%{opacity:0;transform:scale(.5)}13%,40%{opacity:.3;transform:scale(1)}43%,100%{opacity:0;transform:scale(1.25)}}
+@keyframes p34_40{0%,32%{opacity:0;transform:scale(.5)}34%,40%{opacity:.3;transform:scale(1)}43%,100%{opacity:0;transform:scale(1.25)}}
+@keyframes p11_14{0%,9%{opacity:0;transform:scale(.5)}11%,14%{opacity:.3;transform:scale(1)}17%,100%{opacity:0;transform:scale(1.25)}}
+@keyframes p12_16{0%,10%{opacity:0;transform:scale(.5)}12%,16%{opacity:.3;transform:scale(1)}19%,100%{opacity:0;transform:scale(1.25)}}
+@keyframes p10_14{0%,8%{opacity:0;transform:scale(.5)}10%,14%{opacity:.3;transform:scale(1)}17%,100%{opacity:0;transform:scale(1.25)}}
+@keyframes p35_40{0%,33%{opacity:0;transform:scale(.5)}35%,40%{opacity:.3;transform:scale(1)}43%,100%{opacity:0;transform:scale(1.25)}}
+@keyframes p12_46{0%,10%{opacity:0;transform:scale(.5)}12%,46%{opacity:.3;transform:scale(1)}49%,100%{opacity:0;transform:scale(1.25)}}
+@keyframes p53_58{0%,51%{opacity:0;transform:scale(.5)}53%,58%{opacity:.3;transform:scale(1)}61%,100%{opacity:0;transform:scale(1.25)}}
+@keyframes o30_40{0%,30%{opacity:0}30.1%,40%{opacity:1}40.1%,100%{opacity:0}}
+@keyframes o38_41{0%,38%{opacity:0}38.1%,41%{opacity:1}41.1%,100%{opacity:0}}
+@keyframes o38_45{0%,38%{opacity:0}38.1%,45%{opacity:1}45.1%,100%{opacity:0}}
+@keyframes o16_40{0%,16%{opacity:0}16.1%,40%{opacity:1}40.1%,100%{opacity:0}}
+@keyframes o14_40{0%,14%{opacity:0}14.1%,40%{opacity:1}40.1%,100%{opacity:0}}
+@keyframes o40_70{0%,40%{opacity:0}40.1%,70%{opacity:1}70.1%,100%{opacity:0}}
+@keyframes o13_40{0%,13%{opacity:0}13.1%,40%{opacity:1}40.1%,100%{opacity:0}}
+@keyframes o33_40{0%,33%{opacity:0}33.1%,40%{opacity:1}40.1%,100%{opacity:0}}
+@keyframes o14_58{0%,14%{opacity:0}14.1%,58%{opacity:1}58.1%,100%{opacity:0}}
+@keyframes o58_92{0%,58%{opacity:0}58.1%,92%{opacity:1}92.1%,100%{opacity:0}}
+@keyframes res40{0%,40%{height:0;opacity:0;margin-bottom:calc(var(--rg)*-1)}43%,92%{height:40px;opacity:1;margin-bottom:0}96%,100%{height:0;opacity:0;margin-bottom:calc(var(--rg)*-1)}}
+@keyframes res14{0%,14%{height:0;opacity:0;margin-bottom:calc(var(--rg)*-1)}17%,92%{height:40px;opacity:1;margin-bottom:0}96%,100%{height:0;opacity:0;margin-bottom:calc(var(--rg)*-1)}}
+@keyframes rcp14{0%,14%{height:0;opacity:0;margin-top:calc(var(--rg)*-1)}17%,70%{height:40px;opacity:1;margin-top:0}74%,100%{height:0;opacity:0;margin-top:calc(var(--rg)*-1)}}
+@keyframes sg14{0%,14%{height:0;opacity:0;margin-top:calc(var(--rg)*-1)}17%,92%{height:32px;opacity:1;margin-top:0}96%,100%{height:0;opacity:0;margin-top:calc(var(--rg)*-1)}}
