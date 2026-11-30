@@ -1,0 +1,32 @@
+/* 30/11, fifth round: fifteen wordless cues for the anonymous vote. Loaded after take.css. No text added, no toast.
+   Base styles are the voted end state; the 10 s loop takes the animated Take from rest to that state and back. */
+.v5 .row{position:relative}
+.v5 .btn{position:relative}
+.v5 .ink{position:absolute;inset:-1.5px;border-radius:22px;background:var(--t1);border:1.5px solid var(--t1);color:var(--bg);display:flex;align-items:center;justify-content:center;gap:6px;overflow:hidden;z-index:2}
+.v5 .ink>.ic{position:relative}
+.v5 .fg{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px;border-radius:50%;background:var(--t1);opacity:0;pointer-events:none;z-index:9}
+.v5 .res{display:flex;flex-direction:column;gap:8px;height:40px;overflow:hidden}
+.v5 .res .split,.v5 .res .rail{margin:0;flex:none}
+.v5 .ghost .g0{opacity:0}
+.v5 .ghost .g1{opacity:1}
+.v5 .rest .ghost .g0{opacity:1}
+.v5 .rest .ghost .g1{opacity:0}
+.v5 .tick{position:relative;display:inline-block;white-space:nowrap}
+.v5 .tick .n1{opacity:0}
+.v5 .tick .n2{position:absolute;right:0;top:0;color:var(--t1)}
+.v5 .a .ink{animation:v5ink 10s infinite}
+.v5 .a .res{animation:v5res 10s infinite}
+.v5 .a .fg{animation:v5fg 10s infinite}
+.v5 .a .tap{animation:v5tap 10s infinite}
+.v5 .a .ghost .g0{animation:v5g0 10s infinite}
+.v5 .a .ghost .g1{animation:v5g1 10s infinite}
+.v5 .a .tick .n1{animation:v5g0x 10s infinite}
+.v5 .a .tick .n2{animation:v5ink 10s infinite}
+@keyframes v5ink{0%,40%{opacity:0}40.1%,92%{opacity:1}92.1%,100%{opacity:0}}
+@keyframes v5g0x{0%,40%{opacity:1}40.1%,92%{opacity:0}92.1%,100%{opacity:1}}
+@keyframes v5res{0%,40%{height:0;opacity:0;margin-bottom:-10px}43%,92%{height:40px;opacity:1;margin-bottom:0}96%,100%{height:0;opacity:0;margin-bottom:-10px}}
+@keyframes v5fg{0%,32%{opacity:0;transform:scale(.5)}34%,40%{opacity:.3;transform:scale(1)}43%,100%{opacity:0;transform:scale(1.25)}}
+@keyframes v5tap{0%,8%{opacity:0;transform:scale(.5)}10%,13%{opacity:.3;transform:scale(1)}16%,100%{opacity:0;transform:scale(1.25)}}
+@keyframes v5g0{0%,13%{opacity:1}13.1%,92%{opacity:0}92.1%,100%{opacity:1}}
+@keyframes v5g1{0%,13%{opacity:0}13.1%,92%{opacity:1}92.1%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.v5 *,.v5 *::before,.v5 *::after{animation:none!important}}
