@@ -14,14 +14,14 @@
 .v5 .tick{position:relative;display:inline-block;white-space:nowrap}
 .v5 .tick .n1{opacity:0}
 .v5 .tick .n2{position:absolute;right:0;top:0;color:var(--t1)}
-.v5 .a .ink{animation:v5ink 10s infinite}
-.v5 .a .res{animation:v5res 10s infinite}
-.v5 .a .fg{animation:v5fg 10s infinite}
-.v5 .a .tap{animation:v5tap 10s infinite}
-.v5 .a .ghost .g0{animation:v5g0 10s infinite}
-.v5 .a .ghost .g1{animation:v5g1 10s infinite}
-.v5 .a .tick .n1{animation:v5g0x 10s infinite}
-.v5 .a .tick .n2{animation:v5ink 10s infinite}
+.v5 .a .ink{animation:v5ink 5s infinite}
+.v5 .a .res{animation:v5res 5s infinite}
+.v5 .a .fg{animation:v5fg 5s infinite}
+.v5 .a .tap{animation:v5tap 5s infinite}
+.v5 .a .ghost .g0{animation:v5g0 5s infinite}
+.v5 .a .ghost .g1{animation:v5g1 5s infinite}
+.v5 .a .tick .n1{animation:v5g0x 5s infinite}
+.v5 .a .tick .n2{animation:v5ink 5s infinite}
 @keyframes v5ink{0%,40%{opacity:0}40.1%,92%{opacity:1}92.1%,100%{opacity:0}}
 @keyframes v5g0x{0%,40%{opacity:1}40.1%,92%{opacity:0}92.1%,100%{opacity:1}}
 @keyframes v5res{0%,40%{height:0;opacity:0;margin-bottom:-10px}43%,92%{height:40px;opacity:1;margin-bottom:0}96%,100%{height:0;opacity:0;margin-bottom:-10px}}

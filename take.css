@@ -165,12 +165,12 @@ figcaption{font-size:12px;font-weight:600;letter-spacing:.4px;text-transform:upp
 .pop .graph{margin:14px -16px 0}
 
 /* ───────── point 1 : common loop (10 s) ───────── */
-.anim .anim-ghost .g0{animation:gOff 10s infinite}
-.anim .anim-ghost .g1{animation:gOn 10s infinite}
-.anim .anim-ghost .tap{animation:tap 10s infinite}
-.anim .ghost.sw.anim-ghost{animation:swOn 10s infinite}
-.anim .t-on{animation:tOn 10s infinite}
-.anim .t-off{animation:tOff 10s infinite}
+.anim .anim-ghost .g0{animation:gOff 5s infinite}
+.anim .anim-ghost .g1{animation:gOn 5s infinite}
+.anim .anim-ghost .tap{animation:tap 5s infinite}
+.anim .ghost.sw.anim-ghost{animation:swOn 5s infinite}
+.anim .t-on{animation:tOn 5s infinite}
+.anim .t-off{animation:tOff 5s infinite}
 @keyframes gOn{0%,15%{opacity:0}15.1%,65%{opacity:1}65.1%,100%{opacity:0}}
 @keyframes gOff{0%,15%{opacity:1}15.1%,65%{opacity:0}65.1%,100%{opacity:1}}
 @keyframes swOn{0%,15%{background:transparent}15.1%,65%{background:var(--muted)}65.1%,100%{background:transparent}}
@@ -182,37 +182,37 @@ figcaption{font-size:12px;font-weight:600;letter-spacing:.4px;text-transform:upp
 
 /* 1. Autre nuit: the second palette is revealed in a circle from the ghost */
 .lay.over{z-index:5;pointer-events:none}
-.a1 .lay.over{clip-path:circle(0 at var(--gx) var(--gy));animation:a1 10s infinite}
+.a1 .lay.over{clip-path:circle(0 at var(--gx) var(--gy));animation:a1 5s infinite}
 @keyframes a1{0%,15%{clip-path:circle(0 at var(--gx) var(--gy));animation-timing-function:cubic-bezier(.3,0,.2,1)}
  25%,65%{clip-path:circle(960px at var(--gx) var(--gy));animation-timing-function:cubic-bezier(.3,0,.2,1)}
  74%,100%{clip-path:circle(0 at var(--gx) var(--gy))}}
 /* 2. Sans couleur: a soft-edged veil drains colour from top to bottom */
 .a2 .lay.over{filter:grayscale(1);-webkit-mask-image:linear-gradient(to bottom,#000 0,#000 80%,transparent 100%);mask-image:linear-gradient(to bottom,#000 0,#000 80%,transparent 100%);
- -webkit-mask-size:100% 1055px;mask-size:100% 1055px;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:0 -1055px;mask-position:0 -1055px;animation:a2 10s infinite}
+ -webkit-mask-size:100% 1055px;mask-size:100% 1055px;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:0 -1055px;mask-position:0 -1055px;animation:a2 5s infinite}
 @keyframes a2{0%,15%{-webkit-mask-position:0 -1055px;mask-position:0 -1055px;animation-timing-function:cubic-bezier(.3,0,.2,1)}
  27%,65%{-webkit-mask-position:0 0;mask-position:0 0;animation-timing-function:cubic-bezier(.3,0,.2,1)}
  76%,100%{-webkit-mask-position:0 -1055px;mask-position:0 -1055px}}
 /* 3. Encre: inverted copies of the bars are unclipped over the real ones */
-.invtop{position:absolute;top:0;left:0;right:0;height:91px;background:var(--bg);color:var(--t1);z-index:65;clip-path:inset(0 0 100% 0);animation:a3t 10s infinite}
+.invtop{position:absolute;top:0;left:0;right:0;height:91px;background:var(--bg);color:var(--t1);z-index:65;clip-path:inset(0 0 100% 0);animation:a3t 5s infinite}
 .invtop.tk{height:103px}.invtop .topbar,.invtop .nav{background:transparent}
 .anon-l{display:flex;align-items:center;gap:6px}.anon-l em{font-style:normal;font-weight:600;font-size:13px}
-.invbot{position:absolute;left:0;right:0;bottom:0;height:96px;z-index:65;clip-path:inset(0 16px 16px 358px round 32px);animation:a3b 10s infinite}
+.invbot{position:absolute;left:0;right:0;bottom:0;height:96px;z-index:65;clip-path:inset(0 16px 16px 358px round 32px);animation:a3b 5s infinite}
 .invbot .bbar{box-shadow:none}
 @keyframes a3t{0%,15%{clip-path:inset(0 0 100% 0);animation-timing-function:cubic-bezier(.2,.8,.2,1)}22%,65%{clip-path:inset(0 0 0 0);animation-timing-function:cubic-bezier(.4,0,1,1)}70%,100%{clip-path:inset(0 0 100% 0)}}
 @keyframes a3b{0%,15%{clip-path:inset(16px 16px 16px 374px round 32px);animation-timing-function:cubic-bezier(.2,.8,.2,1)}24%,65%{clip-path:inset(16px 16px 16px 16px round 32px);animation-timing-function:cubic-bezier(.4,0,1,1)}72%,100%{clip-path:inset(16px 16px 16px 374px round 32px)}}
 /* 4. Halo: the violet glow tokens rise from both edges, under the content */
-.halo{position:absolute;inset:0;z-index:0;opacity:0;animation:a4 10s infinite;
+.halo{position:absolute;inset:0;z-index:0;opacity:0;animation:a4 5s infinite;
  background:radial-gradient(130% 34% at 50% 100%,var(--glow) 0%,transparent 72%),radial-gradient(130% 26% at 50% 0%,var(--glow) 0%,transparent 72%),linear-gradient(var(--glow),var(--glow));background-blend-mode:normal}
 .ph.light .halo{background:radial-gradient(130% 36% at 50% 100%,#D3BBFF 0%,transparent 74%),radial-gradient(130% 28% at 50% 0%,#D3BBFF 0%,transparent 74%),linear-gradient(#F4EDFF,#F4EDFF)}
 .ph.dark .halo{background:radial-gradient(130% 36% at 50% 100%,#5B4680 0%,transparent 74%),radial-gradient(130% 28% at 50% 0%,#5B4680 0%,transparent 74%),linear-gradient(#17121F,#17121F)}
 .a4 .scr{z-index:1}.a4 .composer{background:none}
 @keyframes a4{0%,15%{opacity:0;transform:scaleY(.9);animation-timing-function:cubic-bezier(.25,.1,.25,1)}27%,65%{opacity:1;transform:none}73%,100%{opacity:0;transform:none}}
 /* 5. Brume: the 30/09 mist, on the screen's edges (blurred first, then sharp, drifting 10 × 6 pt, 2.2 s) */
-.mist{position:absolute;inset:0;z-index:55;pointer-events:none;opacity:0;animation:m5 10s infinite;clip-path:inset(0 round 47px)}
+.mist{position:absolute;inset:0;z-index:55;pointer-events:none;opacity:0;animation:m5 5s infinite;clip-path:inset(0 round 47px)}
 .mist .veil{position:absolute;inset:0;background:radial-gradient(70% 58% at 50% 47%,transparent 68%,var(--mistveil) 126%)}
 .mist i{position:absolute;border-radius:50%;background:#fff;opacity:var(--fog)}
-.mist .soft{position:absolute;inset:-14px;filter:blur(30px);opacity:0;animation:m5s 10s infinite}
-.mist .sharp{position:absolute;inset:-14px;filter:blur(13px);opacity:0;animation:m5h 10s infinite}
+.mist .soft{position:absolute;inset:-14px;filter:blur(30px);opacity:0;animation:m5s 5s infinite}
+.mist .sharp{position:absolute;inset:-14px;filter:blur(13px);opacity:0;animation:m5h 5s infinite}
 .soft i:nth-child(1){left:-90px;top:-70px;width:250px;height:140px}.soft i:nth-child(2){right:-110px;top:140px;width:170px;height:300px}
 .soft i:nth-child(3){left:-120px;bottom:140px;width:180px;height:330px}.soft i:nth-child(4){right:-60px;bottom:-90px;width:320px;height:160px}
 .sharp i:nth-child(1){left:-70px;top:-62px;width:220px;height:100px}.sharp i:nth-child(2){right:-60px;top:-52px;width:170px;height:92px}
@@ -222,9 +222,9 @@ figcaption{font-size:12px;font-weight:600;letter-spacing:.4px;text-transform:upp
 @keyframes m5s{0%,15%{opacity:0}24%{opacity:.75}35%,100%{opacity:0}}
 @keyframes m5h{0%,18.5%{opacity:0;transform:translate(10px,6px) scale(1.04)}30%{opacity:1}37%,100%{opacity:1;transform:none}}
 /* 6. Cadre: an ink edge and a fixed pill under the island */
-.frame{position:absolute;inset:0;z-index:75;border-radius:47px;pointer-events:none;box-shadow:inset 0 0 0 0 var(--t1);animation:a6 10s infinite}
+.frame{position:absolute;inset:0;z-index:75;border-radius:47px;pointer-events:none;box-shadow:inset 0 0 0 0 var(--t1);animation:a6 5s infinite}
 .badge{position:absolute;bottom:94px;left:50%;width:124px;margin-left:-62px;height:26px;border-radius:13px;background:var(--t1);color:var(--bg);display:flex;gap:6px;align-items:center;justify-content:center;
- font-weight:600;font-size:12px;line-height:16px;z-index:76;opacity:0;animation:a6b 10s infinite}
+ font-weight:600;font-size:12px;line-height:16px;z-index:76;opacity:0;animation:a6b 5s infinite}
 @keyframes a6{0%,15%{box-shadow:inset 0 0 0 0 var(--t1);animation-timing-function:cubic-bezier(.2,.8,.2,1)}19%,65%{box-shadow:inset 0 0 0 4px var(--t1)}68%,100%{box-shadow:inset 0 0 0 0 var(--t1)}}
 @keyframes a6b{0%,15%{opacity:0;transform:translateY(14px) scale(.9);animation-timing-function:cubic-bezier(.2,.8,.2,1)}19%,65%{opacity:1;transform:none}67%,100%{opacity:0;transform:translateY(14px) scale(.9)}}
 @media (prefers-reduced-motion:reduce){.anim *{animation-duration:.01s!important;animation-iteration-count:1!important}}
@@ -245,39 +245,39 @@ figcaption{font-size:12px;font-weight:600;letter-spacing:.4px;text-transform:upp
 .ph.dark .pal-card{--bg:#1E2126;--muted:#2F3336;--glass:#FFFFFF1F;background:linear-gradient(180deg,#30343A 0%,#1E2126 60%,#191B1F 100%)}
 .gray{filter:grayscale(1)}
 /* 1. Carte nuit */
-.b1 .rovin{clip-path:circle(0 at var(--gx) var(--gy));animation:b1 10s infinite}
+.b1 .rovin{clip-path:circle(0 at var(--gx) var(--gy));animation:b1 5s infinite}
 @keyframes b1{0%,15%{clip-path:circle(0 at var(--gx) var(--gy));animation-timing-function:cubic-bezier(.3,0,.2,1)}23%,65%{clip-path:circle(620px at var(--gx) var(--gy));animation-timing-function:cubic-bezier(.3,0,.2,1)}72%,100%{clip-path:circle(0 at var(--gx) var(--gy))}}
 /* 2. Sans couleur */
-.b2 .rovin{clip-path:inset(0 0 100% 0);animation:b2 10s infinite}
+.b2 .rovin{clip-path:inset(0 0 100% 0);animation:b2 5s infinite}
 @keyframes b2{0%,15%{clip-path:inset(0 0 100% 0);animation-timing-function:cubic-bezier(.3,0,.2,1)}23%,65%{clip-path:inset(0 0 0 0);animation-timing-function:cubic-bezier(.3,0,.2,1)}72%,100%{clip-path:inset(0 0 100% 0)}}
 /* 3. Liseré et tampon */
-.edge{position:absolute;top:var(--it);bottom:var(--ib);left:6px;right:6px;border:1.5px solid var(--t1);border-radius:18px;pointer-events:none;clip-path:circle(0 at var(--gx) var(--gy));animation:b1 10s infinite}
+.edge{position:absolute;top:var(--it);bottom:var(--ib);left:6px;right:6px;border:1.5px solid var(--t1);border-radius:18px;pointer-events:none;clip-path:circle(0 at var(--gx) var(--gy));animation:b1 5s infinite}
 .stamp{position:absolute;top:calc(var(--it) - 10px);right:44px;height:21px;padding:0 9px 0 7px;border-radius:11px;background:var(--t1);color:var(--bg);display:flex;align-items:center;gap:5px;
- font-weight:600;font-size:11px;line-height:14px;z-index:3;opacity:0;animation:b3s 10s infinite}
+ font-weight:600;font-size:11px;line-height:14px;z-index:3;opacity:0;animation:b3s 5s infinite}
 @keyframes b3s{0%,19%{opacity:0;transform:scale(1.5) rotate(-8deg);animation-timing-function:cubic-bezier(.2,.8,.2,1)}22%,65%{opacity:1;transform:rotate(-3deg)}67%,100%{opacity:0;transform:scale(.8) rotate(-3deg)}}
 /* 4. Bulletin secret */
-.b4 .abox .btn{animation:b4d 10s infinite}
-.b4 .abox .vg,.b4 .abox .knob{animation:b4m 10s infinite}
+.b4 .abox .btn{animation:b4d 5s infinite}
+.b4 .abox .vg,.b4 .abox .knob{animation:b4m 5s infinite}
 @keyframes b4d{0%,15%{border-style:solid}15.1%,65%{border-style:dashed}65.1%,100%{border-style:solid}}
 @keyframes b4m{0%,15%{opacity:0;transform:scale(.4);animation-timing-function:cubic-bezier(.2,.8,.2,1)}19%,65%{opacity:1;transform:none}67%,100%{opacity:0;transform:scale(.4)}}
 /* 5. Brume dans la carte (m5 keyframes above: blurred first, then sharp, drifting 10 × 6 pt) */
-.cmist{position:absolute;inset:0;opacity:0;animation:m5 10s infinite}
+.cmist{position:absolute;inset:0;opacity:0;animation:m5 5s infinite}
 .cmist .veil{position:absolute;inset:0;background:radial-gradient(74% 72% at 50% 50%,transparent 58%,var(--mistveil) 122%)}
 .cmist i{position:absolute;border-radius:50%;background:#fff;opacity:var(--fog)}
-.cmist .soft{position:absolute;inset:0;filter:blur(24px);opacity:0;animation:m5s 10s infinite}
-.cmist .sharp{position:absolute;inset:0;filter:blur(11px);opacity:0;animation:m5h 10s infinite}
+.cmist .soft{position:absolute;inset:0;filter:blur(24px);opacity:0;animation:m5s 5s infinite}
+.cmist .sharp{position:absolute;inset:0;filter:blur(11px);opacity:0;animation:m5h 5s infinite}
 .cmist .soft i:nth-child(1){left:-18%;top:-14%;width:60%;height:34%}.cmist .soft i:nth-child(2){right:-16%;bottom:-14%;width:64%;height:36%}
 .cmist .sharp i:nth-child(1){left:-14%;top:-13%;width:44%;height:24%}.cmist .sharp i:nth-child(2){right:-13%;top:-12%;width:38%;height:22%}
 .cmist .sharp i:nth-child(3){left:-15%;bottom:-12%;width:42%;height:23%}.cmist .sharp i:nth-child(4){right:-11%;bottom:-13%;width:48%;height:24%}
 /* 6. Passage du fantôme */
-.bigghost{position:absolute;left:50%;top:50%;width:120px;height:120px;margin:-60px;color:var(--t1);opacity:0;pointer-events:none;z-index:3;animation:b6 10s infinite}
-.b6 .gbadge{animation:b4m 10s infinite}
+.bigghost{position:absolute;left:50%;top:50%;width:120px;height:120px;margin:-60px;color:var(--t1);opacity:0;pointer-events:none;z-index:3;animation:b6 5s infinite}
+.b6 .gbadge{animation:b4m 5s infinite}
 @keyframes b6{0%,15%{opacity:0;transform:translateY(12px) scale(.7);animation-timing-function:cubic-bezier(.2,.8,.2,1)}18.5%{opacity:.18;transform:none;animation-timing-function:cubic-bezier(.4,0,1,1)}24%,100%{opacity:0;transform:translateY(-16px) scale(1.08)}}
 .abox .rail{overflow:visible}.abox .rno{border-radius:4px 0 0 4px}.abox .ryes{border-radius:0 4px 4px 0}
 .face.abox .stamp{top:auto;bottom:calc(var(--ib) - 11px);right:auto;left:50%;margin-left:-45px}
 
 /* ───────── point 1, third pass (27/11) : black-and-white family, still ONE Take ───────── */
-.nb .rovin{clip-path:circle(0 at var(--gx) var(--gy));animation:b1 10s infinite;isolation:isolate}
+.nb .rovin{clip-path:circle(0 at var(--gx) var(--gy));animation:b1 5s infinite;isolation:isolate}
 .rovin.st .ghost .g0{opacity:0;animation:none}.rovin.st .ghost .g1{opacity:1;animation:none}.rovin.st .tap{animation:none;opacity:0}
 .rovin.st .ghost.sw{animation:none;background:var(--muted)}
 .rovin.st .rno{opacity:.38}
@@ -305,7 +305,7 @@ figcaption{font-size:12px;font-weight:600;letter-spacing:.4px;text-transform:upp
 /* N7 plus un : the count sets the hidden vote apart */
 .plus{display:inline-flex;align-items:center;gap:4px}.plus .ic{color:var(--t1)}
 .count .cl{position:relative}.swap-ano{position:absolute;left:0;top:0;white-space:nowrap;opacity:0}
-.n7 .swap-pub{animation:gOff 10s infinite}.n7 .swap-ano{animation:gOn 10s infinite}
+.n7 .swap-pub{animation:gOff 5s infinite}.n7 .swap-ano{animation:gOn 5s infinite}
 /* N8 entre deux filets */
 .rule{position:absolute;left:0;right:0;height:2px;background:var(--t1)}
 .rt{top:calc(var(--rt) - 1px)}.rb{bottom:calc(var(--rb) - 1px)}
@@ -314,7 +314,7 @@ figcaption{font-size:12px;font-weight:600;letter-spacing:.4px;text-transform:upp
 /* ───────── 27/11, fourth pass : three replacements (b7, n9, n10) ───────── */
 .jv{font-size:13px;color:#494B4F;margin:4px 0 6px}.jv b{color:#141414}
 .la{position:absolute;left:0;right:0;top:8px;text-align:center;opacity:0}
-.b7 .abox .lp{animation:gOff 10s infinite}.b7 .abox .la{animation:gOn 10s infinite}
+.b7 .abox .lp{animation:gOff 5s infinite}.b7 .abox .la{animation:gOn 5s infinite}
 .achip{display:inline-flex;align-items:center;gap:5px;min-height:30px;margin:-5px 0;padding:0 11px;border-radius:15px;background:var(--t1);color:var(--bg);font-weight:500;font-size:13px;line-height:18px}
 .cap{display:inline-flex;align-items:center;gap:5px;font-weight:500;font-size:12px;line-height:16px;color:var(--t2)}.cap .ic{color:var(--t1)}
 .vcount{white-space:nowrap}.n9 .rovin .acts{gap:12px}.n9 .achip{padding:0 10px}
